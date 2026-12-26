@@ -780,7 +780,7 @@ class _DeclarationPageState extends State<DeclarationPage> {
     );
   }
 
-  int _sumRecords(List> records) =>
+  int _sumRecords(List records) =>
       records.fold(0, (s, r) => s + ((r['finalCash'] ?? 0) as int));
 
   Future<void> _analytics() async {
