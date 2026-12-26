@@ -780,6 +780,9 @@ class _DeclarationPageState extends State<DeclarationPage> {
     );
   }
 
+  int _sumRecords(List> records) =>
+      records.fold(0, (s, r) => s + ((r['finalCash'] ?? 0) as int));
+
   Future<void> _analytics() async {
     final p = await SharedPreferences.getInstance();
     final all = (p.getStringList('declarations') ?? [])
@@ -808,8 +811,6 @@ class _DeclarationPageState extends State<DeclarationPage> {
                 d.isBefore(DateTime(
                     weekStart.year, weekStart.month, weekStart.day + 7));
           }).toList();
-          int sum(List> l) =>
-              l.fold(0, (s, r) => s + ((r['finalCash'] ?? 0) as int));
           return SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(18),
@@ -838,12 +839,12 @@ class _DeclarationPageState extends State<DeclarationPage> {
                             icon: const Icon(Icons.chevron_right)),
                       ],
                     ),
-                    _metric('Monthly cash total', sum(month), month.length),
+                    _metric('Monthly cash total', _sumRecords(month), month.length),
                     const SizedBox(height: 12),
                     Text(
                         'Current week (${DateFormat('dd MMM').format(weekStart)} – ${DateFormat('dd MMM').format(weekStart.add(const Duration(days: 6)))})',
                         style: const TextStyle(fontWeight: FontWeight.bold)),
-                    _metric('Weekly cash total', sum(week), week.length),
+                    _metric('Weekly cash total', _sumRecords(week), week.length),
                     const SizedBox(height: 12),
                     const Text('Daily breakdown',
                         style: TextStyle(fontWeight: FontWeight.bold)),
